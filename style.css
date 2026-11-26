@@ -300,6 +300,11 @@ body::before {
     margin-top: 8px;
 }
 
+/* Espace sous le dernier titre, avant le single suivant (à 0 une fois fermé) */
+.ep-tracks > :last-child {
+    margin-bottom: 10px;
+}
+
 .ep-track {
     transform: translateY(-6px);
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
