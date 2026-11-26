@@ -217,6 +217,148 @@ body::before {
     opacity: 0.9;
 }
 
+/* === EP (menu déroulant) === */
+.ep-summary {
+    width: 100%;
+    border: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    padding: 8px 12px;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ep-cover {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.ep-summary .link-text {
+    padding-right: 15px; /* le chevron fait la même largeur que la cover */
+    font-size: 15px;
+}
+
+.ep-chevron {
+    width: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ep-chevron svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.8);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ep.open .ep-chevron svg {
+    transform: rotate(180deg);
+}
+
+/* Panneau animé : la hauteur passe de 0 à "auto" grâce à la grille */
+.ep-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden; /* les titres ne sont pas atteignables au clavier une fois fermé */
+    transition:
+        grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s ease,
+        visibility 0s linear 0.4s;
+}
+
+.ep.open .ep-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s ease 0.05s,
+        visibility 0s;
+}
+
+.ep-tracks {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 14px;
+}
+
+/* L'espace sous la case EP est à l'intérieur du panneau, pour qu'il soit à 0 une fois fermé */
+.ep-tracks > :first-child {
+    margin-top: 8px;
+}
+
+.ep-track {
+    transform: translateY(-6px);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ep.open .ep-track {
+    transform: translateY(0);
+}
+
+/* Titres de l'EP pas encore sortis : grisés et non cliquables */
+.ep-track.indispo {
+    cursor: default;
+    color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(43, 49, 56, 0.3);
+}
+
+.ep-track.indispo .music-img {
+    filter: grayscale(1);
+    opacity: 0.4;
+}
+
+.ep-track.indispo .track-num {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.ep.open .ep-track.indispo:hover {
+    transform: translateY(0); /* pas d'effet de survol */
+    background-color: rgba(43, 49, 56, 0.3);
+}
+
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+    .ep-panel, .ep-track, .ep-chevron svg {
+        transition: none;
+    }
+}
+
+.ep-track {
+    padding: 4px 10px;
+    font-size: 13px;
+    background-color: rgba(43, 49, 56, 0.5);
+}
+
+.ep-track .music-img {
+    width: 34px;
+    height: 34px;
+}
+
+.ep-track .link-text {
+    padding-right: 34px;
+}
+
+.track-num {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.5);
+    margin-right: 8px;
+}
+
 /* === LIENS LEGAUX (discrets, bas de l'ilot) === */
 .legal-footer {
     display: flex;
