@@ -325,6 +325,32 @@ body::before {
     color: rgba(255, 255, 255, 0.25);
 }
 
+/* Ligne d'info sous le nom de l'EP : sur une ligne quand ça tient,
+   sinon coupée proprement entre deux morceaux (jamais au milieu) */
+.ep-summary .petit-texte {
+    font-size: 10px;
+}
+
+.ep-summary .morceau {
+    white-space: nowrap;
+}
+
+/* Titre caché : bloc flou à la place du texte (aucun titre dans le code) */
+.titre-masque {
+    display: inline-block;
+    height: 11px;
+    vertical-align: middle;
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.45) 0 7px,
+        rgba(255, 255, 255, 0.2) 7px 10px,
+        rgba(255, 255, 255, 0.4) 10px 15px,
+        rgba(255, 255, 255, 0.15) 15px 19px
+    );
+    filter: blur(2.5px);
+}
+
 .ep.open .ep-track.indispo:hover {
     transform: translateY(0); /* pas d'effet de survol */
     background-color: rgba(43, 49, 56, 0.3);
