@@ -302,7 +302,7 @@ body::before {
 
 /* Espace sous le dernier titre, avant le single suivant (à 0 une fois fermé) */
 .ep-tracks > :last-child {
-    margin-bottom: 10px;
+    margin-bottom: 22px;
 }
 
 .ep-track {
